@@ -63,7 +63,7 @@ class AdsVeiw(web.View):
         json_data = await self.request.json()
         ads = Ads(
             title=json_data["title"],
-            description=json_data["password"],
+            description=json_data["description"],
             creator_name=json_data["creator_name"]
         )
         await add_ads(self.session, ads)
@@ -73,7 +73,7 @@ class AdsVeiw(web.View):
         ads = await self.get_ads()
         json_data = await self.request.json()
         if "title" in json_data:
-            ads.title = json_data["name"]
+            ads.title = json_data["title"]
         if "description" in json_data:
             ads.description = json_data["description"]
         await add_ads(self.session, ads)
@@ -82,6 +82,7 @@ class AdsVeiw(web.View):
     async def delete(self):
         ads = await self.get_ads()
         await self.session.delete(ads)
+        await self.session.commit()
         return web.json_response({"status": "deleted"})
 
 app = web.Application()

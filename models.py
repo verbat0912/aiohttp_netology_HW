@@ -31,13 +31,13 @@ class Ads(Base):
     __tablename__= "AdsTable"
 
     id:MappedColumn[int] = mapped_column(Integer, primary_key=True)
-    title:MappedColumn[str] = mapped_column(String, unique=True)
-    description: MappedColumn[str] = mapped_column(String, unique=True)
+    title:MappedColumn[str] = mapped_column(String)
+    description: MappedColumn[str] = mapped_column(String)
     creation_date: MappedColumn[datetime.datetime] = mapped_column(
         DateTime,
         server_default=func.now(),
     )
-    creator_name:MappedColumn[str] = mapped_column(String, unique=True)
+    creator_name:MappedColumn[str] = mapped_column(String)
 
     @property
     def dict(self):
